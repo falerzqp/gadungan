@@ -1,0 +1,20 @@
+# Environment files
+.env
+.env.local
+backend/.env
+frontend/.env
+frontend/.env.local
+
+# Dependencies & build output
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# OS & editor artifacts
+.DS_Store
+.vscode/
+*.log
+
+# Uploaded product images (keep folder tracked via .gitkeep)
+backend/uploads/*
+!backend/uploads/.gitkeep
