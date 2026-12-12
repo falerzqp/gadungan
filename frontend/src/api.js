@@ -2,8 +2,8 @@ export const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL || 'http://localhost/gadungan/backend'
 ).replace(/\/+$/, '');
 
-const TOKEN_KEY = 'thrift_auth_token';
-const USER_KEY = 'thrift_auth_user';
+const TOKEN_KEY = 'tangankedua_auth_token';
+const USER_KEY = 'tangankedua_auth_user';
 
 export function getStoredToken() {
   try {
@@ -109,19 +109,19 @@ async function apiRequest(endpoint, options = {}) {
 }
 
 // Auth API
-export async function loginUser(credentials) {
+export async function loginUser({ username, password }) {
   const data = await apiRequest('auth.php?action=login', {
     method: 'POST',
-    body: credentials,
+    body: { username, password },
   });
   setStoredAuth(data.user, data.token);
   return data;
 }
 
-export async function registerUser(payload) {
+export async function registerUser({ name, username, password }) {
   const data = await apiRequest('auth.php?action=register', {
     method: 'POST',
-    body: payload,
+    body: { name, username, password },
   });
   setStoredAuth(data.user, data.token);
   return data;

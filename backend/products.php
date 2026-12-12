@@ -188,53 +188,14 @@ function handleProductRequests(PDO $pdo, string $method): void
 
         $search = trim((string)($_GET['search'] ?? ''));
         if ($search !== '') {
-            $like = '%' . $search . '%';
-            $where[] = '(p.name LIKE ? OR p.brand LIKE ? OR p.grade LIKE ? OR c.name LIKE ?)';
-            array_push($params, $like, $like, $like, $like);
+            $where[] = 'p.name LIKE ?';
+            $params[] = '%' . $search . '%';
         }
 
         $categoryId = trim((string)($_GET['category_id'] ?? ''));
         if ($categoryId !== '' && strtolower($categoryId) !== 'all' && strtolower($categoryId) !== 'semua') {
             $where[] = 'p.category_id = ?';
             $params[] = (int)$categoryId;
-        }
-
-        $brand = trim((string)($_GET['brand'] ?? ''));
-        if ($brand !== '' && strtolower($brand) !== 'all' && strtolower($brand) !== 'semua') {
-            $where[] = 'LOWER(p.brand) = LOWER(?)';
-            $params[] = $brand;
-        }
-
-        $gradeRaw = trim((string)($_GET['grade'] ?? ''));
-        if ($gradeRaw !== '' && strtolower($gradeRaw) !== 'all' && strtolower($gradeRaw) !== 'semua') {
-            $grade = normalizeGrade($gradeRaw);
-            if ($grade === null) {
-                sendError('Filter grade tidak valid. Gunakan A, B, atau C.', 400);
-            }
-            $where[] = 'p.grade = ?';
-            $params[] = $grade;
-        }
-
-        $minPrice = $_GET['min_price'] ?? '';
-        if ($minPrice !== '' && is_numeric($minPrice)) {
-            $where[] = 'p.price >= ?';
-            $params[] = (float)$minPrice;
-        }
-
-        $maxPrice = $_GET['max_price'] ?? '';
-        if ($maxPrice !== '' && is_numeric($maxPrice)) {
-            $where[] = 'p.price <= ?';
-            $params[] = (float)$maxPrice;
-        }
-
-        $statusRaw = trim((string)($_GET['status'] ?? ''));
-        if ($statusRaw !== '' && strtolower($statusRaw) !== 'all' && strtolower($statusRaw) !== 'semua') {
-            $status = normalizeStatus($statusRaw);
-            if ($status === null) {
-                sendError('Filter status tidak valid. Gunakan available atau sold.', 400);
-            }
-            $where[] = 'p.status = ?';
-            $params[] = $status;
         }
 
         $sql = 'SELECT p.*, c.name AS category_name
@@ -249,16 +210,13 @@ function handleProductRequests(PDO $pdo, string $method): void
         $stmt->execute($params);
         $products = array_map('formatProductRow', $stmt->fetchAll());
 
-        // Global summary stats and distinct brands for synchronized UI filters/counters
+        // Global summary stats for synchronized UI/admin counters
         $statsRow = $pdo->query(
             "SELECT COUNT(*) AS total,
                     SUM(CASE WHEN status = 'available' THEN 1 ELSE 0 END) AS available,
                     SUM(CASE WHEN status = 'sold' THEN 1 ELSE 0 END) AS sold
              FROM products"
         )->fetch();
-
-        $brandsStmt = $pdo->query('SELECT DISTINCT brand FROM products ORDER BY brand ASC');
-        $brands = array_values(array_filter(array_map(static fn($r) => (string)$r['brand'], $brandsStmt->fetchAll())));
 
         sendJson([
             'products' => $products,
@@ -267,7 +225,6 @@ function handleProductRequests(PDO $pdo, string $method): void
                 'available' => (int)($statsRow['available'] ?? 0),
                 'sold' => (int)($statsRow['sold'] ?? 0),
                 'filtered_count' => count($products),
-                'brands' => $brands,
             ],
         ], 200);
     }

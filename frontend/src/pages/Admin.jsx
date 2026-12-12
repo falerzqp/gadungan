@@ -468,7 +468,7 @@ export default function Admin({ user, activeTab, onNavigate, onNotify }) {
                       <td>#{order.id}</td>
                       <td>
                         <div className="prod-name-cell">{order.buyer_name}</div>
-                        <div className="prod-cat-sub">{order.buyer_email}</div>
+                        <div className="prod-cat-sub">@{order.buyer_username}</div>
                       </td>
                       <td>
                         <ul className="admin-order-items">

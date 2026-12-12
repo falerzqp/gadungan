@@ -11,19 +11,12 @@ export default function Catalog({
 }) {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
-  const [brands, setBrands] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [addingId, setAddingId] = useState(null);
 
   const [search, setSearch] = useState('');
   const [categoryId, setCategoryId] = useState('');
-  const [brand, setBrand] = useState('');
-  const [grade, setGrade] = useState('');
-  const [pricePreset, setPricePreset] = useState(''); // '', 'under200', '200plus', 'custom'
-  const [minPrice, setMinPrice] = useState('');
-  const [maxPrice, setMaxPrice] = useState('');
-  const [statusFilter, setStatusFilter] = useState('');
 
   const loadCatalog = useCallback(async () => {
     setLoading(true);
@@ -32,18 +25,6 @@ export default function Catalog({
       const filters = {};
       if (search.trim()) filters.search = search.trim();
       if (categoryId) filters.category_id = categoryId;
-      if (brand) filters.brand = brand;
-      if (grade) filters.grade = grade;
-      if (statusFilter) filters.status = statusFilter;
-
-      if (pricePreset === 'under200') {
-        filters.max_price = 200000;
-      } else if (pricePreset === '200plus') {
-        filters.min_price = 200000;
-      } else {
-        if (minPrice !== '') filters.min_price = minPrice;
-        if (maxPrice !== '') filters.max_price = maxPrice;
-      }
 
       const [prodRes, catRes] = await Promise.all([
         fetchProducts(filters),
@@ -52,18 +33,12 @@ export default function Catalog({
 
       setProducts(prodRes.products || []);
       setCategories(catRes.categories || []);
-
-      const apiBrands = prodRes.meta?.brands || [];
-      const mergedBrands = Array.from(
-        new Set([...apiBrands, "Levi's", 'Nike', 'Uniqlo'])
-      );
-      setBrands(mergedBrands);
     } catch (err) {
       setError(err.message || 'Gagal memuat katalog produk.');
     } finally {
       setLoading(false);
     }
-  }, [search, categoryId, brand, grade, pricePreset, minPrice, maxPrice, statusFilter]);
+  }, [search, categoryId]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -72,29 +47,9 @@ export default function Catalog({
     return () => clearTimeout(timer);
   }, [loadCatalog]);
 
-  const handleToggleBrand = (selected) => {
-    setBrand((prev) => (prev === selected ? '' : selected));
-  };
-
-  const handleToggleGrade = (selected) => {
-    setGrade((prev) => (prev === selected ? '' : selected));
-  };
-
-  const handlePricePreset = (preset) => {
-    setMinPrice('');
-    setMaxPrice('');
-    setPricePreset((prev) => (prev === preset ? '' : preset));
-  };
-
   const handleResetFilters = () => {
     setSearch('');
     setCategoryId('');
-    setBrand('');
-    setGrade('');
-    setPricePreset('');
-    setMinPrice('');
-    setMaxPrice('');
-    setStatusFilter('');
   };
 
   const handleAddToCart = async (product) => {
@@ -121,9 +76,7 @@ export default function Catalog({
     }
   };
 
-  const hasActiveFilter = Boolean(
-    search || categoryId || brand || grade || pricePreset || minPrice || maxPrice || statusFilter
-  );
+  const hasActiveFilter = Boolean(search || categoryId);
 
   return (
     <div className="catalog-page">
@@ -146,8 +99,8 @@ export default function Catalog({
               className="search-input"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Cari brand, jenis pakaian, grade..."
-              aria-label="Cari produk thrift"
+              placeholder="Cari nama pakaian..."
+              aria-label="Cari nama pakaian"
             />
           </div>
 
@@ -173,93 +126,6 @@ export default function Catalog({
                   {cat.name}
                 </button>
               ))}
-            </div>
-
-            <div className="filter-group">
-              <span className="filter-label">Brand:</span>
-              {brands.map((itemBrand) => (
-                <button
-                  key={itemBrand}
-                  type="button"
-                  className={`filter-pill ${brand === itemBrand ? 'active' : ''}`}
-                  onClick={() => handleToggleBrand(itemBrand)}
-                >
-                  {itemBrand}
-                </button>
-              ))}
-            </div>
-
-            <div className="filter-group">
-              <span className="filter-label">Grade:</span>
-              {['A', 'B', 'C'].map((g) => (
-                <button
-                  key={g}
-                  type="button"
-                  className={`filter-pill ${grade === g ? 'active' : ''}`}
-                  onClick={() => handleToggleGrade(g)}
-                >
-                  Grade {g}
-                </button>
-              ))}
-            </div>
-
-            <div className="filter-group">
-              <span className="filter-label">Harga:</span>
-              <button
-                type="button"
-                className={`filter-pill ${pricePreset === 'under200' ? 'active' : ''}`}
-                onClick={() => handlePricePreset('under200')}
-              >
-                &lt; Rp 200rb
-              </button>
-              <button
-                type="button"
-                className={`filter-pill ${pricePreset === '200plus' ? 'active' : ''}`}
-                onClick={() => handlePricePreset('200plus')}
-              >
-                &ge; Rp 200rb
-              </button>
-              <div className="price-range-inline">
-                <input
-                  type="number"
-                  min="0"
-                  placeholder="Min Rp"
-                  value={minPrice}
-                  onChange={(e) => {
-                    setPricePreset('custom');
-                    setMinPrice(e.target.value);
-                  }}
-                />
-                <span>-</span>
-                <input
-                  type="number"
-                  min="0"
-                  placeholder="Max Rp"
-                  value={maxPrice}
-                  onChange={(e) => {
-                    setPricePreset('custom');
-                    setMaxPrice(e.target.value);
-                  }}
-                />
-              </div>
-            </div>
-
-            <div className="filter-group">
-              <span className="filter-label">Status:</span>
-              <button
-                type="button"
-                className={`filter-pill ${statusFilter === 'available' ? 'active' : ''}`}
-                onClick={() => setStatusFilter((prev) => (prev === 'available' ? '' : 'available'))}
-              >
-                Available
-              </button>
-              <button
-                type="button"
-                className={`filter-pill ${statusFilter === 'sold' ? 'active' : ''}`}
-                onClick={() => setStatusFilter((prev) => (prev === 'sold' ? '' : 'sold'))}
-              >
-                Sold
-              </button>
               {hasActiveFilter && (
                 <button
                   type="button"

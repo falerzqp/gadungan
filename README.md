@@ -1,4 +1,4 @@
-# THRIFT.ITS — One-of-One Thrift E-Commerce (`gadungan`)
+# TanganKedua — One-of-One Thrift E-Commerce (`gadungan`)
 
 Aplikasi web full-stack e-commerce thrift dengan konsep **one-of-one** (stok selalu 1 per barang unik). Dibangun menggunakan **PHP (PDO MySQL REST API + upload file)** untuk XAMPP dan **React (Vite)** untuk frontend.
 
@@ -25,6 +25,7 @@ Aplikasi web full-stack e-commerce thrift dengan konsep **one-of-one** (stok sel
     └── src/
         ├── api.js
         ├── components/
+        │   ├── BrandLogo.jsx
         │   ├── Navbar.jsx
         │   └── ProductCard.jsx
         └── pages/
@@ -37,8 +38,8 @@ Aplikasi web full-stack e-commerce thrift dengan konsep **one-of-one** (stok sel
 
 ## Akun Demo
 
-- **Buyer:** `buyer@thrift.test` / `buyer123`
-- **Admin:** `admin@thrift.test` / `admin123`
+- **Buyer:** username `buyer` / password `buyer123`
+- **Admin:** username `admin` / password `admin123`
 
 ## Cara Menjalankan (Lokal / XAMPP)
 
@@ -46,20 +47,17 @@ Aplikasi web full-stack e-commerce thrift dengan konsep **one-of-one** (stok sel
 Pastikan layanan **MySQL** di XAMPP sudah berjalan, lalu import `database/schema.sql` dan `database/seed.sql`:
 
 ```bash
-/Applications/XAMPP/xamppfiles/bin/mysql -u root < database/schema.sql
-/Applications/XAMPP/xamppfiles/bin/mysql -u root < database/seed.sql
+mysql -u root < database/schema.sql
+mysql -u root < database/seed.sql
 ```
 
 *(Atau import kedua file tersebut melalui phpMyAdmin.)*
 
-### 2. Jalankan Backend PHP
-Salin `.env.example` ke `backend/.env` jika membutuhkan konfigurasi database khusus, lalu pilih salah satu:
-- **PHP Built-in Server (disarankan saat dev):**
-  ```bash
-  /Applications/XAMPP/xamppfiles/bin/php -S localhost:8000 -t backend
-  ```
-- **Apache XAMPP:**
-  Letakkan atau symlink folder proyek ke `htdocs/gadungan`, lalu atur `VITE_API_BASE_URL=http://localhost/gadungan/backend` di `frontend/.env`.
+### 2. Jalankan Backend PHP (XAMPP Apache Port 80)
+Salin `.env.example` ke `backend/.env` jika membutuhkan konfigurasi database khusus, lalu letakkan atau symlink folder proyek ke `htdocs/gadungan` agar endpoint backend dapat diakses melalui:
+`http://localhost/gadungan/backend`
+
+*(Default `API_BASE_URL` di `frontend/src/api.js` sudah mengarah ke `http://localhost/gadungan/backend`.)*
 
 ### 3. Jalankan Frontend React (Vite)
 ```bash

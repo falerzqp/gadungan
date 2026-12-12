@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { loginUser, registerUser } from '../api';
+import BrandLogo from '../components/BrandLogo';
 
 export default function Login({ onAuthSuccess, notice }) {
   const [mode, setMode] = useState('login'); // 'login' | 'register'
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [selectedRole, setSelectedRole] = useState('buyer');
   const [showPassword, setShowPassword] = useState(false);
@@ -22,10 +23,10 @@ export default function Login({ onAuthSuccess, notice }) {
     setSelectedRole(demoRole);
     setError('');
     if (demoRole === 'admin') {
-      setEmail('admin@thrift.test');
+      setUsername('admin');
       setPassword('admin123');
     } else {
-      setEmail('buyer@thrift.test');
+      setUsername('buyer');
       setPassword('buyer123');
     }
   };
@@ -37,10 +38,10 @@ export default function Login({ onAuthSuccess, notice }) {
 
     try {
       if (mode === 'register') {
-        const res = await registerUser({ name, email, password });
+        const res = await registerUser({ name, username, password });
         onAuthSuccess(res.user);
       } else {
-        const res = await loginUser({ email, password });
+        const res = await loginUser({ username, password });
         onAuthSuccess(res.user);
       }
     } catch (err) {
@@ -55,16 +56,7 @@ export default function Login({ onAuthSuccess, notice }) {
       <div className="login-wrapper">
         <div className="login-header">
           <div className="login-logo-row">
-            <span className="store-icon" aria-hidden="true">
-              <svg viewBox="0 0 36 36" fill="none">
-                <rect x="4" y="15" width="28" height="17" rx="2" fill="#E8D8C3" stroke="#5A4634" strokeWidth="2" />
-                <path d="M3 15L6 6H30L33 15H3Z" fill="#C97B59" stroke="#5A4634" strokeWidth="2" strokeLinejoin="round" />
-                <rect x="14" y="21" width="8" height="11" rx="1" fill="#8C5A3C" />
-                <rect x="7" y="19" width="5" height="6" rx="1" fill="#F8FAFC" stroke="#5A4634" strokeWidth="1.5" />
-                <rect x="24" y="19" width="5" height="6" rx="1" fill="#F8FAFC" stroke="#5A4634" strokeWidth="1.5" />
-              </svg>
-            </span>
-            <span className="login-brand-name">THRIFT.ITS</span>
+            <BrandLogo variant="hero" />
           </div>
           <h1 className="login-title">
             {mode === 'login' ? 'Masuk ke Akun Anda' : 'Daftar Akun Buyer'}
@@ -100,20 +92,21 @@ export default function Login({ onAuthSuccess, notice }) {
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="contoh: Adhwa"
+                    placeholder="contoh: Buyer Adhwa"
                     required
                   />
                 </div>
               )}
 
               <div className="form-group">
-                <label htmlFor="auth-email">Email</label>
+                <label htmlFor="auth-username">Username</label>
                 <input
-                  id="auth-email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="contoh: buyer@thrift.test atau admin@thrift.test"
+                  id="auth-username"
+                  type="text"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="contoh: buyer atau admin"
+                  autoComplete="username"
                   required
                 />
               </div>
@@ -150,7 +143,7 @@ export default function Login({ onAuthSuccess, notice }) {
                 </div>
                 {forgotInfo && mode === 'login' && (
                   <p className="field-hint">
-                    Untuk pengujian lokal, klik akun demo di bawah untuk mengisi email &amp; password otomatis.
+                    Untuk pengujian lokal, klik akun demo di bawah untuk mengisi username &amp; password otomatis.
                   </p>
                 )}
               </div>
@@ -241,7 +234,7 @@ export default function Login({ onAuthSuccess, notice }) {
                 className="demo-fill-btn"
                 onClick={() => fillDemoAccount('buyer')}
               >
-                Buyer: buyer@thrift.test | pass: buyer123
+                Buyer: username buyer | password: buyer123
               </button>
             </li>
             <li>
@@ -250,7 +243,7 @@ export default function Login({ onAuthSuccess, notice }) {
                 className="demo-fill-btn"
                 onClick={() => fillDemoAccount('admin')}
               >
-                Admin: admin@thrift.test | pass: admin123
+                Admin: username admin | password: admin123
               </button>
             </li>
           </ul>

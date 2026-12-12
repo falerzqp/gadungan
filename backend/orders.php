@@ -211,7 +211,7 @@ function fetchOrdersList(PDO $pdo, ?int $userId, ?string $statusFilter = null): 
         $params[] = $statusFilter;
     }
 
-    $sql = 'SELECT o.*, u.name AS buyer_name, u.email AS buyer_email
+    $sql = 'SELECT o.*, u.name AS buyer_name, u.username AS buyer_username
             FROM orders o
             INNER JOIN users u ON u.id = o.user_id';
     if (!empty($where)) {

@@ -1,4 +1,5 @@
 import React from 'react';
+import BrandLogo from './BrandLogo';
 
 export default function Navbar({ user, currentPath, cartCount, onNavigate, onLogout }) {
   const isAdmin = user?.role === 'admin';
@@ -13,7 +14,7 @@ export default function Navbar({ user, currentPath, cartCount, onNavigate, onLog
             className="brand-btn"
             onClick={() => onNavigate('/')}
           >
-            THRIFT.ITS
+            <BrandLogo variant="navbar" />
           </button>
           <button
             type="button"
@@ -37,7 +38,7 @@ export default function Navbar({ user, currentPath, cartCount, onNavigate, onLog
           className="brand-btn"
           onClick={() => onNavigate(isAdmin ? '/admin?tab=products' : '/')}
         >
-          <span>THRIFT.ITS</span>
+          <BrandLogo variant="navbar" />
           {isAdmin && <span className="brand-admin-tag">[Admin]</span>}
         </button>
 
@@ -96,7 +97,7 @@ export default function Navbar({ user, currentPath, cartCount, onNavigate, onLog
         <div className="nav-user">
           {user ? (
             <>
-              <span className="user-pill" title={user.email}>
+              <span className="user-pill" title={user.username || user.name}>
                 <svg className="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                   <circle cx="12" cy="8" r="4" />
                   <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />

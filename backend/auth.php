@@ -34,31 +34,31 @@ if ($action === 'register') {
 function handleRegister(PDO $pdo, array $input): void
 {
     $name = trim((string)($input['name'] ?? ''));
-    $email = strtolower(trim((string)($input['email'] ?? '')));
+    $username = strtolower(trim((string)($input['username'] ?? '')));
     $password = (string)($input['password'] ?? '');
 
     if ($name === '' || mb_strlen($name) < 2) {
         sendError('Nama minimal 2 karakter.', 400);
     }
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        sendError('Format email tidak valid.', 400);
+    if (!preg_match('/^[a-z0-9._-]{3,100}$/', $username)) {
+        sendError('Username minimal 3 karakter dan hanya boleh huruf, angka, titik, garis bawah, atau strip.', 400);
     }
     if (strlen($password) < 6) {
         sendError('Password minimal 6 karakter.', 400);
     }
 
-    $check = $pdo->prepare('SELECT id FROM users WHERE email = ? LIMIT 1');
-    $check->execute([$email]);
+    $check = $pdo->prepare('SELECT id FROM users WHERE username = ? LIMIT 1');
+    $check->execute([$username]);
     if ($check->fetch()) {
-        sendError('Email sudah terdaftar. Silakan login.', 400);
+        sendError('Username sudah terdaftar. Silakan login.', 400);
     }
 
     $hash = password_hash($password, PASSWORD_BCRYPT);
-    $stmt = $pdo->prepare('INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)');
-    $stmt->execute([$name, $email, $hash, 'buyer']);
+    $stmt = $pdo->prepare('INSERT INTO users (name, username, password, role) VALUES (?, ?, ?, ?)');
+    $stmt->execute([$name, $username, $hash, 'buyer']);
 
     $userId = (int)$pdo->lastInsertId();
-    $fetch = $pdo->prepare('SELECT id, name, email, role, created_at FROM users WHERE id = ? LIMIT 1');
+    $fetch = $pdo->prepare('SELECT id, name, username, role, created_at FROM users WHERE id = ? LIMIT 1');
     $fetch->execute([$userId]);
     $user = $fetch->fetch();
     $user['id'] = (int)$user['id'];
@@ -78,19 +78,19 @@ function handleRegister(PDO $pdo, array $input): void
 
 function handleLogin(PDO $pdo, array $input): void
 {
-    $email = strtolower(trim((string)($input['email'] ?? '')));
+    $username = strtolower(trim((string)($input['username'] ?? '')));
     $password = (string)($input['password'] ?? '');
 
-    if ($email === '' || $password === '') {
-        sendError('Email dan password wajib diisi.', 400);
+    if ($username === '' || $password === '') {
+        sendError('Username dan password wajib diisi.', 400);
     }
 
-    $stmt = $pdo->prepare('SELECT id, name, email, password, role, created_at FROM users WHERE email = ? LIMIT 1');
-    $stmt->execute([$email]);
+    $stmt = $pdo->prepare('SELECT id, name, username, password, role, created_at FROM users WHERE username = ? LIMIT 1');
+    $stmt->execute([$username]);
     $row = $stmt->fetch();
 
     if (!$row || !password_verify($password, $row['password'])) {
-        sendError('Email atau password salah.', 401);
+        sendError('Username atau password salah.', 401);
     }
 
     unset($row['password']);

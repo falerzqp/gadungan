@@ -83,15 +83,86 @@ textarea {
   padding: 0;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  color: #1b3829;
+  cursor: pointer;
+  text-align: left;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  color: #1b3829;
+}
+
+.brand-lockup-navbar {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-lockup-navbar .brand-logo-svg {
+  width: 34px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.brand-lockup-navbar .brand-text-group {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-lockup-navbar .brand-title-text {
   font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--text-primary);
-  cursor: pointer;
+  color: #1b3829;
+}
+
+.brand-lockup-navbar .brand-subtext {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #2f4d3d;
+  margin-top: 2px;
+}
+
+.brand-lockup-hero {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.brand-lockup-hero .brand-logo-svg {
+  width: 68px;
+  height: 58px;
+}
+
+.brand-lockup-hero .brand-text-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.brand-lockup-hero .brand-title-text {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #1b3829;
+}
+
+.brand-lockup-hero .brand-subtext {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: #2f4d3d;
+  margin-top: 4px;
 }
 
 .brand-admin-tag {
+  font-size: 13px;
   font-weight: 700;
   color: var(--text-primary);
 }
@@ -507,21 +578,8 @@ textarea {
 .login-logo-row {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-
-.store-icon {
-  width: 34px;
-  height: 34px;
-  display: inline-flex;
-}
-
-.login-brand-name {
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
+  justify-content: center;
+  margin-bottom: 12px;
 }
 
 .login-title {

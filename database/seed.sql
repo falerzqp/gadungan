@@ -1,12 +1,12 @@
--- THRIFT.ITS Initial Seed Data
+-- TanganKedua Initial Seed Data
 USE thrift_its;
 
 -- Akun demo:
--- Admin: admin@thrift.test / admin123
--- Buyer: buyer@thrift.test / buyer123
-INSERT INTO users (id, name, email, password, role) VALUES
-  (1, 'Ve', 'admin@thrift.test', '$2y$10$z93UbEbXWYipHKcD20l.Ru6YMxu8UlxYS7xfchDvuTGyDjCxVrU06', 'admin'),
-  (2, 'Adhwa', 'buyer@thrift.test', '$2y$10$fDa4w0UouuK9fQkKI8lAe.UrBkLSAasJoVhrgHU83XmkD74SgCWCy', 'buyer');
+-- Admin: username admin / admin123
+-- Buyer: username buyer / buyer123
+INSERT INTO users (id, name, username, password, role) VALUES
+  (1, 'Admin TanganKedua', 'admin', '$2y$10$z93UbEbXWYipHKcD20l.Ru6YMxu8UlxYS7xfchDvuTGyDjCxVrU06', 'admin'),
+  (2, 'Buyer Adhwa', 'buyer', '$2y$10$fDa4w0UouuK9fQkKI8lAe.UrBkLSAasJoVhrgHU83XmkD74SgCWCy', 'buyer');
 
 -- 3 Kategori awal
 INSERT INTO categories (id, name, grade, description) VALUES
