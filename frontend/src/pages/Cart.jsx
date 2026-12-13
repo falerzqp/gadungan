@@ -47,7 +47,7 @@ export default function Cart({
         <div className="panel-card empty-state">
           <h2>Keranjang Belanja</h2>
           <p>Silakan login terlebih dahulu sebagai Buyer untuk melihat dan mengelola keranjang Anda.</p>
-          <button type="button" className="btn-primary-dark" onClick={() => onNavigate('/login')}>
+          <button type="button" className="btn btn-dark" onClick={() => onNavigate('/login')}>
             Masuk sebagai Buyer
           </button>
         </div>
@@ -61,7 +61,7 @@ export default function Cart({
         <div className="panel-card empty-state">
           <h2>Akses Khusus Buyer</h2>
           <p>Akun Admin tidak menggunakan fitur keranjang belanja.</p>
-          <button type="button" className="btn-primary-blue" onClick={() => onNavigate('/admin?tab=products')}>
+          <button type="button" className="btn btn-primary" onClick={() => onNavigate('/admin?tab=products')}>
             Kembali ke Dashboard Admin
           </button>
         </div>
@@ -119,13 +119,13 @@ export default function Cart({
             Setiap produk vintage hanya tersedia 1 buah (one-of-one).
           </p>
         </div>
-        <button type="button" className="btn-secondary" onClick={() => onNavigate('/')}>
+        <button type="button" className="btn btn-outline-secondary" onClick={() => onNavigate('/')}>
           &larr; Lanjut Belanja
         </button>
       </div>
 
       {error && (
-        <div className="alert alert-error" role="alert">
+        <div className="alert alert-danger" role="alert">
           {error}
         </div>
       )}
@@ -141,7 +141,7 @@ export default function Cart({
       ) : items.length === 0 ? (
         <div className="panel-card empty-state">
           <p>Keranjang Anda masih kosong.</p>
-          <button type="button" className="btn-primary-dark" onClick={() => onNavigate('/')}>
+          <button type="button" className="btn btn-dark" onClick={() => onNavigate('/')}>
             Jelajahi Katalog Thrift
           </button>
         </div>
@@ -176,7 +176,7 @@ export default function Cart({
 
                   <button
                     type="button"
-                    className="btn-danger-sm"
+                    className="btn btn-outline-danger btn-sm"
                     disabled={removingId === item.cart_item_id}
                     onClick={() => handleRemove(item)}
                   >
@@ -199,7 +199,7 @@ export default function Cart({
             </div>
             <button
               type="button"
-              className="btn-primary-dark btn-full"
+              className="btn btn-dark w-100"
               disabled={checkingOut || hasSoldItems || items.length === 0}
               onClick={handleCheckout}
             >

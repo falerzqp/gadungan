@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/config/db.php';
+require_once __DIR__ . '/config/bootstrap.php';
 
 $pdo = getPdo();
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
-$resource = strtolower(trim((string)($_GET['resource'] ?? ($_GET['type'] ?? 'products'))));
+$resource = strtolower(trim((string)($_GET['resource'] ?? 'products')));
 
-if ($resource === 'categories' || $resource === 'category') {
+if ($resource === 'categories') {
     handleCategoryRequests($pdo, $method);
     exit;
 }
@@ -25,7 +25,7 @@ function handleCategoryRequests(PDO $pdo, string $method): void
                  FROM categories c
                  LEFT JOIN products p ON p.category_id = c.id
                  WHERE c.id = ?
-                 GROUP BY c.id, c.name, c.grade, c.description
+                 GROUP BY c.id, c.name, c.description
                  LIMIT 1'
             );
             $stmt->execute([$id]);
@@ -44,7 +44,7 @@ function handleCategoryRequests(PDO $pdo, string $method): void
                     SUM(CASE WHEN p.status = 'available' THEN 1 ELSE 0 END) AS available_count
              FROM categories c
              LEFT JOIN products p ON p.category_id = c.id
-             GROUP BY c.id, c.name, c.grade, c.description
+             GROUP BY c.id, c.name, c.description
              ORDER BY c.id ASC"
         );
         $categories = array_map(static function (array $row): array {
@@ -62,7 +62,6 @@ function handleCategoryRequests(PDO $pdo, string $method): void
 
     if ($method === 'POST') {
         $name = trim((string)($input['name'] ?? ''));
-        $grade = normalizeGrade(isset($input['grade']) ? (string)$input['grade'] : 'A') ?? 'A';
         $description = trim((string)($input['description'] ?? ''));
 
         if ($name === '') {
@@ -75,8 +74,8 @@ function handleCategoryRequests(PDO $pdo, string $method): void
             sendError('Nama kategori sudah ada.', 400);
         }
 
-        $stmt = $pdo->prepare('INSERT INTO categories (name, grade, description) VALUES (?, ?, ?)');
-        $stmt->execute([$name, $grade, $description !== '' ? $description : null]);
+        $stmt = $pdo->prepare('INSERT INTO categories (name, description) VALUES (?, ?)');
+        $stmt->execute([$name, $description !== '' ? $description : null]);
         $newId = (int)$pdo->lastInsertId();
 
         $fetch = $pdo->prepare('SELECT *, 0 AS product_count, 0 AS available_count FROM categories WHERE id = ? LIMIT 1');
@@ -110,8 +109,6 @@ function handleCategoryRequests(PDO $pdo, string $method): void
             sendError('Nama kategori tidak boleh kosong.', 400);
         }
 
-        $gradeInput = array_key_exists('grade', $input) ? (string)$input['grade'] : (string)$existing['grade'];
-        $grade = normalizeGrade($gradeInput) ?? (string)$existing['grade'];
         $description = array_key_exists('description', $input)
             ? trim((string)$input['description'])
             : (string)($existing['description'] ?? '');
@@ -122,15 +119,15 @@ function handleCategoryRequests(PDO $pdo, string $method): void
             sendError('Nama kategori sudah digunakan oleh kategori lain.', 400);
         }
 
-        $stmt = $pdo->prepare('UPDATE categories SET name = ?, grade = ?, description = ? WHERE id = ?');
-        $stmt->execute([$name, $grade, $description !== '' ? $description : null, $id]);
+        $stmt = $pdo->prepare('UPDATE categories SET name = ?, description = ? WHERE id = ?');
+        $stmt->execute([$name, $description !== '' ? $description : null, $id]);
 
         $fetch = $pdo->prepare(
             'SELECT c.*, COUNT(p.id) AS product_count
              FROM categories c
              LEFT JOIN products p ON p.category_id = c.id
              WHERE c.id = ?
-             GROUP BY c.id, c.name, c.grade, c.description
+             GROUP BY c.id, c.name, c.description
              LIMIT 1'
         );
         $fetch->execute([$id]);
@@ -193,9 +190,16 @@ function handleProductRequests(PDO $pdo, string $method): void
         }
 
         $categoryId = trim((string)($_GET['category_id'] ?? ''));
-        if ($categoryId !== '' && strtolower($categoryId) !== 'all' && strtolower($categoryId) !== 'semua') {
+        if ($categoryId !== '') {
             $where[] = 'p.category_id = ?';
             $params[] = (int)$categoryId;
+        }
+
+        foreach (['min_price' => '>=', 'max_price' => '<='] as $key => $op) {
+            if (is_numeric($_GET[$key] ?? null)) {
+                $where[] = "p.price $op ?";
+                $params[] = (float)$_GET[$key];
+            }
         }
 
         $sql = 'SELECT p.*, c.name AS category_name
@@ -233,7 +237,7 @@ function handleProductRequests(PDO $pdo, string $method): void
     requireAdmin($pdo);
 
     // Support POST with _method=PUT for multipart file uploads when updating a product
-    $overrideMethod = strtoupper(trim((string)($_POST['_method'] ?? ($_GET['_method'] ?? ($_SERVER['HTTP_X_HTTP_METHOD_OVERRIDE'] ?? '')))));
+    $overrideMethod = strtoupper(trim((string)($_POST['_method'] ?? ($_GET['_method'] ?? ''))));
     if ($method === 'POST' && $overrideMethod === 'PUT') {
         $method = 'PUT';
     }
@@ -242,7 +246,7 @@ function handleProductRequests(PDO $pdo, string $method): void
         $data = !empty($_POST) ? $_POST : getJsonInput();
         $validated = validateProductPayload($pdo, $data, true);
 
-        $imageUrl = $validated['image_url'];
+        $imageUrl = null;
         if (!empty($_FILES['image']) && ($_FILES['image']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
             $imageUrl = handleImageUpload($_FILES['image']);
         }
@@ -288,10 +292,6 @@ function handleProductRequests(PDO $pdo, string $method): void
         $validated = validateProductPayload($pdo, $merged, false);
 
         $imageUrl = $existing['image_url'];
-        if (array_key_exists('image_url', $data) && trim((string)$data['image_url']) !== '') {
-            $imageUrl = trim((string)$data['image_url']);
-        }
-
         if (!empty($_FILES['image']) && ($_FILES['image']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
             $newUploadedUrl = handleImageUpload($_FILES['image']);
             deleteUploadedFileIfLocal($existing['image_url'] ?? null);
@@ -401,8 +401,6 @@ function validateProductPayload(PDO $pdo, array $data, bool $isCreate): array
         sendError('Status produk harus available atau sold.', 400);
     }
 
-    $imageUrl = isset($data['image_url']) ? trim((string)$data['image_url']) : '';
-
     return [
         'category_id' => $categoryId,
         'name' => $name,
@@ -410,7 +408,6 @@ function validateProductPayload(PDO $pdo, array $data, bool $isCreate): array
         'grade' => $grade,
         'price' => round((float)$priceRaw, 2),
         'status' => $statusRaw,
-        'image_url' => $imageUrl !== '' ? $imageUrl : null,
     ];
 }
 

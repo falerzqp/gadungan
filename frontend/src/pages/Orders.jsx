@@ -31,7 +31,7 @@ export default function Orders({ user, onNavigate, onNotify }) {
         <div className="panel-card empty-state">
           <h2>Pesanan Saya</h2>
           <p>Silakan login sebagai Buyer untuk melihat riwayat pesanan dan melakukan pembayaran.</p>
-          <button type="button" className="btn-primary-dark" onClick={() => onNavigate('/login')}>
+          <button type="button" className="btn btn-dark" onClick={() => onNavigate('/login')}>
             Masuk sebagai Buyer
           </button>
         </div>
@@ -45,7 +45,7 @@ export default function Orders({ user, onNavigate, onNotify }) {
         <div className="panel-card empty-state">
           <h2>Halaman Khusus Buyer</h2>
           <p>Gunakan tab Pesanan Masuk di dashboard Admin untuk memantau seluruh pesanan.</p>
-          <button type="button" className="btn-primary-blue" onClick={() => onNavigate('/admin?tab=orders')}>
+          <button type="button" className="btn btn-primary" onClick={() => onNavigate('/admin?tab=orders')}>
             Lihat Pesanan Masuk (Admin)
           </button>
         </div>
@@ -84,13 +84,13 @@ export default function Orders({ user, onNavigate, onNotify }) {
             Pantau status pesanan dan selesaikan simulasi pembayaran untuk mengunci barang one-of-one Anda.
           </p>
         </div>
-        <button type="button" className="btn-secondary" onClick={() => onNavigate('/')}>
+        <button type="button" className="btn btn-outline-secondary" onClick={() => onNavigate('/')}>
           &larr; Kembali ke Katalog
         </button>
       </div>
 
       {error && (
-        <div className="alert alert-error" role="alert">
+        <div className="alert alert-danger" role="alert">
           {error}
         </div>
       )}
@@ -100,7 +100,7 @@ export default function Orders({ user, onNavigate, onNotify }) {
       ) : orders.length === 0 ? (
         <div className="panel-card empty-state">
           <p>Anda belum memiliki pesanan.</p>
-          <button type="button" className="btn-primary-dark" onClick={() => onNavigate('/')}>
+          <button type="button" className="btn btn-dark" onClick={() => onNavigate('/')}>
             Mulai Belanja di Katalog
           </button>
         </div>
@@ -162,7 +162,7 @@ export default function Orders({ user, onNavigate, onNotify }) {
                     </span>
                     <button
                       type="button"
-                      className="btn-primary-dark"
+                      className="btn btn-dark"
                       disabled={payingOrderId === order.id}
                       onClick={() => handleSimulatePay(order)}
                     >

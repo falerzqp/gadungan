@@ -1,6 +1,6 @@
 # TanganKedua — One-of-One Thrift E-Commerce (`gadungan`)
 
-Aplikasi web full-stack e-commerce thrift dengan konsep **one-of-one** (stok selalu 1 per barang unik). Dibangun menggunakan **PHP (PDO MySQL REST API + upload file)** untuk XAMPP dan **React (Vite)** untuk frontend.
+Aplikasi web full-stack e-commerce thrift dengan konsep **one-of-one** (stok selalu 1 per barang unik). Dibangun menggunakan **PHP (PDO MySQL REST API + upload file)** untuk XAMPP dan **React (Vite) + Bootstrap 5** untuk frontend. Autentikasi memakai PHP session.
 
 ## Struktur Proyek
 
@@ -14,7 +14,11 @@ Aplikasi web full-stack e-commerce thrift dengan konsep **one-of-one** (stok sel
 │   └── seed.sql
 ├── backend/
 │   ├── config/
-│   │   └── db.php
+│   │   ├── bootstrap.php
+│   │   ├── helpers.php
+│   │   ├── cors.php
+│   │   ├── db.php
+│   │   └── auth.php
 │   ├── uploads/
 │   │   └── .gitkeep
 │   ├── auth.php
@@ -33,7 +37,8 @@ Aplikasi web full-stack e-commerce thrift dengan konsep **one-of-one** (stok sel
             ├── Catalog.jsx
             ├── Cart.jsx
             ├── Orders.jsx
-            └── Admin.jsx
+            ├── Admin.jsx
+            └── admin/ (AdminProducts, AdminCategories, AdminOrders)
 ```
 
 ## Akun Demo
@@ -67,3 +72,35 @@ npm run dev
 ```
 
 Buka `http://localhost:5173` di browser.
+
+## ERD
+
+```mermaid
+erDiagram
+  users ||--o{ cart_items : memiliki
+  users ||--o{ orders : membuat
+  categories ||--o{ products : berisi
+  products ||--o{ cart_items : ada_di
+  products ||--o{ order_items : dipesan
+  orders ||--|{ order_items : terdiri_dari
+```
+
+## Endpoint API
+
+| Method | Endpoint | Akses | Fungsi |
+|---|---|---|---|
+| POST | `auth.php?action=register` / `login` / `logout` | Publik | Daftar, masuk, keluar |
+| GET | `auth.php` | Login | User aktif |
+| GET | `products.php` (`search`, `category_id`, `min_price`, `max_price`, `id`) | Publik | Katalog dan detail |
+| POST, PUT, DELETE | `products.php` | Admin | Kelola produk (multipart untuk foto) |
+| GET | `products.php?resource=categories` | Publik | Daftar kategori |
+| POST, PUT, DELETE | `products.php?resource=categories` | Admin | Kelola kategori |
+| GET, POST, DELETE | `cart.php` | Buyer | Keranjang |
+| GET | `orders.php` | Login | Riwayat (admin: semua) |
+| POST | `orders.php?action=checkout` / `pay` | Buyer | Checkout dan simulasi bayar |
+
+## Pemakaian AI
+
+Claude (Anthropic) dipakai untuk mengecek kode terhadap brief, lalu mengerjakan: login berbasis session, filter rentang harga, Bootstrap, penghapusan fitur berlebih, perbaikan dependensi, dan proteksi `.env`.
+Prompt utama: "crosscheck apakah project sudah masuk kriteria wajib dan apa yang bisa disederhanakan", lalu "kerjakan perubahannya dan rekap".
+Link conversation: _(isi dengan link share)_. Tambahkan juga AI/prompt lain yang dipakai saat membuat kode awal.

@@ -9,10 +9,10 @@ INSERT INTO users (id, name, username, password, role) VALUES
   (2, 'Buyer Adhwa', 'buyer', '$2y$10$fDa4w0UouuK9fQkKI8lAe.UrBkLSAasJoVhrgHU83XmkD74SgCWCy', 'buyer');
 
 -- 3 Kategori awal
-INSERT INTO categories (id, name, grade, description) VALUES
-  (1, 'Jaket & Outerwear', 'A', 'Jaket denim, crewneck, dan outerwear vintage terkurasi kondisi prima.'),
-  (2, 'Kaos & Atasan', 'B', 'Kaos graphic vintage, band tee, dan kemeja thrift pilihan.'),
-  (3, 'Celana & Bawahan', 'A', 'Celana cargo, denim, dan workwear preloved autentik.');
+INSERT INTO categories (id, name, description) VALUES
+  (1, 'Jaket & Outerwear', 'Jaket denim, crewneck, dan outerwear vintage terkurasi kondisi prima.'),
+  (2, 'Kaos & Atasan', 'Kaos graphic vintage, band tee, dan kemeja thrift pilihan.'),
+  (3, 'Celana & Bawahan', 'Celana cargo, denim, dan workwear preloved autentik.');
 
 -- 4 Contoh produk thrift (campuran available dan sold, lengkap dengan brand & grade)
 INSERT INTO products (id, category_id, name, brand, grade, price, status, image_url) VALUES

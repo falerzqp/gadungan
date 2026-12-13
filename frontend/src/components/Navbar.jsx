@@ -7,7 +7,7 @@ export default function Navbar({ user, currentPath, cartCount, onNavigate, onLog
 
   if (isLoginPage) {
     return (
-      <header className="navbar navbar-login">
+      <header className="app-navbar navbar-login">
         <div className="container navbar-inner">
           <button
             type="button"
@@ -31,7 +31,7 @@ export default function Navbar({ user, currentPath, cartCount, onNavigate, onLog
   const activeAdminTab = new URLSearchParams(window.location.search).get('tab') || 'products';
 
   return (
-    <header className="navbar">
+    <header className="app-navbar">
       <div className="container navbar-inner">
         <button
           type="button"
@@ -47,21 +47,21 @@ export default function Navbar({ user, currentPath, cartCount, onNavigate, onLog
             <>
               <button
                 type="button"
-                className={`nav-link ${currentPath === '/admin' && activeAdminTab === 'products' ? 'active' : ''}`}
+                className={`app-nav-link ${currentPath === '/admin' && activeAdminTab === 'products' ? 'active' : ''}`}
                 onClick={() => onNavigate('/admin?tab=products')}
               >
                 Kelola Produk
               </button>
               <button
                 type="button"
-                className={`nav-link ${currentPath === '/admin' && activeAdminTab === 'categories' ? 'active' : ''}`}
+                className={`app-nav-link ${currentPath === '/admin' && activeAdminTab === 'categories' ? 'active' : ''}`}
                 onClick={() => onNavigate('/admin?tab=categories')}
               >
                 Kategori
               </button>
               <button
                 type="button"
-                className={`nav-link ${currentPath === '/admin' && activeAdminTab === 'orders' ? 'active' : ''}`}
+                className={`app-nav-link ${currentPath === '/admin' && activeAdminTab === 'orders' ? 'active' : ''}`}
                 onClick={() => onNavigate('/admin?tab=orders')}
               >
                 Pesanan Masuk
@@ -71,21 +71,21 @@ export default function Navbar({ user, currentPath, cartCount, onNavigate, onLog
             <>
               <button
                 type="button"
-                className={`nav-link ${currentPath === '/' ? 'active' : ''}`}
+                className={`app-nav-link ${currentPath === '/' ? 'active' : ''}`}
                 onClick={() => onNavigate('/')}
               >
                 Katalog
               </button>
               <button
                 type="button"
-                className={`nav-link ${currentPath === '/cart' ? 'active' : ''}`}
+                className={`app-nav-link ${currentPath === '/cart' ? 'active' : ''}`}
                 onClick={() => onNavigate('/cart')}
               >
                 Keranjang ({cartCount})
               </button>
               <button
                 type="button"
-                className={`nav-link ${currentPath === '/orders' ? 'active' : ''}`}
+                className={`app-nav-link ${currentPath === '/orders' ? 'active' : ''}`}
                 onClick={() => onNavigate('/orders')}
               >
                 Pesanan Saya
@@ -108,7 +108,7 @@ export default function Navbar({ user, currentPath, cartCount, onNavigate, onLog
               </span>
               <button
                 type="button"
-                className="btn-logout"
+                className="btn btn-outline-danger btn-sm"
                 onClick={onLogout}
               >
                 Logout
@@ -117,7 +117,7 @@ export default function Navbar({ user, currentPath, cartCount, onNavigate, onLog
           ) : (
             <button
               type="button"
-              className="btn-login-nav"
+              className="btn btn-dark btn-sm"
               onClick={() => onNavigate('/login')}
             >
               Masuk / Daftar

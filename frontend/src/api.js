@@ -2,48 +2,6 @@ export const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL || 'http://localhost/gadungan/backend'
 ).replace(/\/+$/, '');
 
-const TOKEN_KEY = 'tangankedua_auth_token';
-const USER_KEY = 'tangankedua_auth_user';
-
-export function getStoredToken() {
-  try {
-    return localStorage.getItem(TOKEN_KEY) || '';
-  } catch {
-    return '';
-  }
-}
-
-export function getStoredUser() {
-  try {
-    const raw = localStorage.getItem(USER_KEY);
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-}
-
-export function setStoredAuth(user, token) {
-  try {
-    if (user) {
-      localStorage.setItem(USER_KEY, JSON.stringify(user));
-    }
-    if (token) {
-      localStorage.setItem(TOKEN_KEY, token);
-    }
-  } catch {
-    // Ignore storage quota errors
-  }
-}
-
-export function clearStoredAuth() {
-  try {
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(USER_KEY);
-  } catch {
-    // Ignore storage errors
-  }
-}
-
 export function formatRupiah(value) {
   const num = Number(value) || 0;
   return 'Rp ' + new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }).format(num);
@@ -67,13 +25,8 @@ export function resolveImageUrl(imageUrl) {
 
 async function apiRequest(endpoint, options = {}) {
   const { method = 'GET', body, headers = {} } = options;
-  const token = getStoredToken();
 
   const requestHeaders = { ...headers };
-  if (token) {
-    requestHeaders['Authorization'] = `Bearer ${token}`;
-    requestHeaders['X-Auth-Token'] = token;
-  }
 
   let finalBody = body;
   if (body && !(body instanceof FormData)) {
@@ -94,7 +47,7 @@ async function apiRequest(endpoint, options = {}) {
     try {
       data = JSON.parse(text);
     } catch {
-      data = { message: text };
+      throw new Error('Server mengirim respons tidak valid. Cek error PHP di backend.');
     }
   }
 
@@ -114,7 +67,6 @@ export async function loginUser({ username, password }) {
     method: 'POST',
     body: { username, password },
   });
-  setStoredAuth(data.user, data.token);
   return data;
 }
 
@@ -123,16 +75,11 @@ export async function registerUser({ name, username, password }) {
     method: 'POST',
     body: { name, username, password },
   });
-  setStoredAuth(data.user, data.token);
   return data;
 }
 
 export async function logoutUser() {
-  try {
-    await apiRequest('auth.php?action=logout', { method: 'POST' });
-  } finally {
-    clearStoredAuth();
-  }
+  await apiRequest('auth.php?action=logout', { method: 'POST' });
 }
 
 export async function fetchCurrentUser() {
@@ -149,10 +96,6 @@ export async function fetchProducts(filters = {}) {
   });
   const query = params.toString();
   return apiRequest(query ? `products.php?${query}` : 'products.php', { method: 'GET' });
-}
-
-export async function fetchProductById(id) {
-  return apiRequest(`products.php?id=${encodeURIComponent(id)}`, { method: 'GET' });
 }
 
 export async function createProduct(payload) {

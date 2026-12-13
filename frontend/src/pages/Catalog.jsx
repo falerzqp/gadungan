@@ -17,6 +17,8 @@ export default function Catalog({
 
   const [search, setSearch] = useState('');
   const [categoryId, setCategoryId] = useState('');
+  const [minPrice, setMinPrice] = useState('');
+  const [maxPrice, setMaxPrice] = useState('');
 
   const loadCatalog = useCallback(async () => {
     setLoading(true);
@@ -25,6 +27,8 @@ export default function Catalog({
       const filters = {};
       if (search.trim()) filters.search = search.trim();
       if (categoryId) filters.category_id = categoryId;
+      if (minPrice) filters.min_price = minPrice;
+      if (maxPrice) filters.max_price = maxPrice;
 
       const [prodRes, catRes] = await Promise.all([
         fetchProducts(filters),
@@ -38,7 +42,7 @@ export default function Catalog({
     } finally {
       setLoading(false);
     }
-  }, [search, categoryId]);
+  }, [search, categoryId, minPrice, maxPrice]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -50,6 +54,8 @@ export default function Catalog({
   const handleResetFilters = () => {
     setSearch('');
     setCategoryId('');
+    setMinPrice('');
+    setMaxPrice('');
   };
 
   const handleAddToCart = async (product) => {
@@ -76,7 +82,7 @@ export default function Catalog({
     }
   };
 
-  const hasActiveFilter = Boolean(search || categoryId);
+  const hasActiveFilter = Boolean(search || categoryId || minPrice || maxPrice);
 
   return (
     <div className="catalog-page">
@@ -102,6 +108,15 @@ export default function Catalog({
               placeholder="Cari nama pakaian..."
               aria-label="Cari nama pakaian"
             />
+          </div>
+
+          <div className="row g-2 mb-3">
+            {[['Harga minimum', minPrice, setMinPrice], ['Harga maksimum', maxPrice, setMaxPrice]].map(([label, value, set]) => (
+              <div className="col-6 col-md-3" key={label}>
+                <input type="number" min="0" className="form-control" placeholder={label} aria-label={label}
+                  value={value} onChange={(e) => set(e.target.value)} />
+              </div>
+            ))}
           </div>
 
           <div className="filter-row">
@@ -140,7 +155,7 @@ export default function Catalog({
         </section>
 
         {error && (
-          <div className="alert alert-error" role="alert">
+          <div className="alert alert-danger" role="alert">
             {error}
           </div>
         )}
@@ -151,22 +166,23 @@ export default function Catalog({
           <div className="empty-state">
             <p>Tidak ada produk yang sesuai dengan filter saat ini.</p>
             {hasActiveFilter && (
-              <button type="button" className="btn-secondary" onClick={handleResetFilters}>
+              <button type="button" className="btn btn-outline-secondary" onClick={handleResetFilters}>
                 Tampilkan Semua Produk
               </button>
             )}
           </div>
         ) : (
-          <div className="product-grid">
+          <div className="row row-cols-1 row-cols-lg-2 g-3">
             {products.map((product) => (
+              <div className="col" key={product.id}>
               <ProductCard
-                key={product.id}
                 product={product}
                 user={user}
                 inCart={cartProductIds.has(product.id)}
                 adding={addingId === product.id}
                 onAddToCart={handleAddToCart}
               />
+              </div>
             ))}
           </div>
         )}

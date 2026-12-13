@@ -28,7 +28,6 @@ CREATE TABLE users (
 CREATE TABLE categories (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   name VARCHAR(100) NOT NULL,
-  grade VARCHAR(20) NOT NULL DEFAULT 'A',
   description TEXT NULL,
   PRIMARY KEY (id),
   UNIQUE KEY uq_categories_name (name)

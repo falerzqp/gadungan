@@ -53,15 +53,7 @@ textarea {
   flex-direction: column;
 }
 
-.container {
-  width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-/* Navbar */
-.navbar {
+.app-navbar {
   background: #ffffff;
   border-bottom: 1px solid var(--border-subtle);
   position: sticky;
@@ -173,7 +165,7 @@ textarea {
   gap: 24px;
 }
 
-.nav-link {
+.app-nav-link {
   background: none;
   border: none;
   padding: 8px 4px;
@@ -185,11 +177,11 @@ textarea {
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
-.nav-link:hover {
+.app-nav-link:hover {
   color: var(--text-primary);
 }
 
-.nav-link.active {
+.app-nav-link.active {
   color: var(--text-primary);
   font-weight: 600;
   border-bottom-color: var(--navy-dark);
@@ -228,38 +220,7 @@ textarea {
   height: 18px;
 }
 
-.btn-logout,
-.btn-login-nav {
-  border-radius: 8px;
-  padding: 7px 12px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s ease;
-}
-
-.btn-logout {
-  background: #f3f4f6;
-  border: 1px solid var(--border-subtle);
-  color: var(--text-primary);
-}
-
-.btn-logout:hover {
-  background: #e5e7eb;
-}
-
-.btn-login-nav {
-  background: var(--navy-dark);
-  border: 1px solid var(--navy-dark);
-  color: #ffffff;
-}
-
-.btn-login-nav:hover {
-  background: var(--navy-hover);
-}
-
-/* Toast Notification */
-.toast {
+.app-toast {
   position: fixed;
   bottom: 24px;
   right: 24px;
@@ -293,7 +254,6 @@ textarea {
   cursor: pointer;
 }
 
-/* Catalog Page */
 .catalog-hero {
   background: var(--bg-hero);
   padding: 40px 0 36px;
@@ -426,13 +386,6 @@ textarea {
   padding: 4px 6px;
 }
 
-/* Product Grid & Card */
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
 .product-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
@@ -552,7 +505,6 @@ textarea {
   cursor: not-allowed;
 }
 
-/* Login Page (Matching Warm Cream Mockup) */
 .login-page {
   flex: 1;
   background: var(--bg-login);
@@ -628,42 +580,6 @@ textarea {
   gap: 16px;
 }
 
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.form-group label {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.label-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  font-size: 14px;
-  outline: none;
-  background: #ffffff;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  border-color: var(--navy-dark);
-}
-
 .password-input-wrap {
   position: relative;
   display: flex;
@@ -689,69 +605,6 @@ textarea {
 
 .btn-toggle-pw:hover {
   background: #f1f5f9;
-}
-
-.link-subtle {
-  background: none;
-  border: none;
-  padding: 0;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--blue-primary);
-  cursor: pointer;
-}
-
-.field-hint {
-  margin: 4px 0 0;
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.role-radio-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 14px;
-  color: var(--text-secondary);
-}
-
-.role-label {
-  font-weight: 500;
-}
-
-.radio-option {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  cursor: pointer;
-  color: var(--text-primary);
-  font-weight: 500;
-}
-
-.role-divider {
-  color: var(--text-muted);
-}
-
-.btn-login-submit {
-  width: 100%;
-  padding: 12px;
-  border-radius: 8px;
-  border: none;
-  background: var(--navy-dark);
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  margin-top: 4px;
-}
-
-.btn-login-submit:hover:not(:disabled) {
-  background: var(--navy-hover);
-}
-
-.btn-login-submit:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
 }
 
 .login-switch {
@@ -813,7 +666,6 @@ textarea {
   text-decoration: underline;
 }
 
-/* Generic Pages (Cart, Orders, Admin) */
 .page-section {
   padding-top: 28px;
   padding-bottom: 56px;
@@ -864,105 +716,6 @@ textarea {
   margin: 0;
 }
 
-/* Alerts */
-.alert {
-  padding: 12px 14px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  margin-bottom: 16px;
-}
-
-.alert-error {
-  background: var(--red-bg);
-  color: var(--red-text);
-  border: 1px solid #fecaca;
-}
-
-.alert-warning {
-  background: var(--amber-bg);
-  color: var(--amber-text);
-  border: 1px solid #fde68a;
-}
-
-.alert-info {
-  background: #eff6ff;
-  color: #1e40af;
-  border: 1px solid #bfdbfe;
-}
-
-/* Common Buttons */
-.btn-primary-dark,
-.btn-primary-blue,
-.btn-secondary,
-.btn-danger-sm,
-.btn-edit-sm,
-.btn-delete-sm {
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s ease;
-}
-
-.btn-primary-dark {
-  background: var(--navy-dark);
-  color: #ffffff;
-  border: none;
-  padding: 10px 16px;
-  font-size: 14px;
-}
-
-.btn-primary-dark:hover:not(:disabled) {
-  background: var(--navy-hover);
-}
-
-.btn-primary-dark:disabled {
-  background: #cbd5e1;
-  color: #64748b;
-  cursor: not-allowed;
-}
-
-.btn-primary-blue {
-  background: var(--blue-primary);
-  color: #ffffff;
-  border: none;
-  padding: 10px 16px;
-  font-size: 14px;
-}
-
-.btn-primary-blue:hover:not(:disabled) {
-  background: var(--blue-hover);
-}
-
-.btn-secondary {
-  background: #ffffff;
-  color: var(--text-primary);
-  border: 1px solid var(--border-strong);
-  padding: 9px 14px;
-  font-size: 13px;
-}
-
-.btn-secondary:hover {
-  background: #f8fafc;
-}
-
-.btn-full {
-  width: 100%;
-}
-
-.btn-danger-sm {
-  background: var(--red-bg);
-  color: var(--red-text);
-  border: 1px solid #fecaca;
-  padding: 7px 12px;
-  font-size: 12px;
-}
-
-.btn-danger-sm:hover:not(:disabled) {
-  background: #fecaca;
-}
-
-/* Cart Page */
 .cart-layout {
   display: grid;
   grid-template-columns: 1fr 340px;
@@ -1058,7 +811,6 @@ textarea {
   line-height: 1.45;
 }
 
-/* Orders Page */
 .orders-list {
   display: flex;
   flex-direction: column;
@@ -1203,7 +955,6 @@ textarea {
   color: var(--text-secondary);
 }
 
-/* Admin Dashboard (Matching Admin Mockup) */
 .admin-card {
   padding: 24px;
 }
@@ -1228,32 +979,6 @@ textarea {
   margin: 0;
   font-size: 13px;
   color: var(--text-secondary);
-}
-
-.table-responsive {
-  width: 100%;
-  overflow-x: auto;
-}
-
-.admin-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-}
-
-.admin-table th {
-  text-align: left;
-  padding: 12px 10px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.admin-table td {
-  padding: 14px 10px;
-  border-bottom: 1px solid var(--border-subtle);
-  vertical-align: middle;
 }
 
 .table-thumb-box {
@@ -1306,35 +1031,6 @@ textarea {
   color: var(--red-text);
 }
 
-.action-btn-group {
-  display: inline-flex;
-  gap: 8px;
-}
-
-.btn-edit-sm {
-  background: var(--blue-primary);
-  color: #ffffff;
-  border: none;
-  padding: 6px 14px;
-  font-size: 12px;
-}
-
-.btn-edit-sm:hover {
-  background: var(--blue-hover);
-}
-
-.btn-delete-sm {
-  background: var(--red-danger);
-  color: #ffffff;
-  border: none;
-  padding: 6px 14px;
-  font-size: 12px;
-}
-
-.btn-delete-sm:hover {
-  background: var(--red-hover);
-}
-
 .admin-order-items {
   margin: 0;
   padding-left: 16px;
@@ -1342,8 +1038,7 @@ textarea {
   color: var(--text-secondary);
 }
 
-/* Modal */
-.modal-backdrop {
+.app-modal-backdrop {
   position: fixed;
   inset: 0;
   background: rgba(15, 23, 42, 0.45);
@@ -1396,18 +1091,6 @@ textarea {
   gap: 14px;
 }
 
-.form-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.form-grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
 .upload-preview {
   margin-top: 8px;
   width: 96px;
@@ -1437,22 +1120,30 @@ textarea {
 }
 
 @media (max-width: 860px) {
-  .product-grid {
+.cart-layout {
     grid-template-columns: 1fr;
   }
 
-  .cart-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .navbar-inner {
+.navbar-inner {
     flex-wrap: wrap;
     height: auto;
     padding: 12px 0;
   }
 
-  .form-grid-2,
-  .form-grid-3 {
-    grid-template-columns: 1fr;
+}
+
+/* Header khusus layar kecil. Desktop tidak terpengaruh. */
+@media (max-width: 860px) {
+  .app-navbar:not(.navbar-login) .navbar-inner {
+    padding-inline: 12px;
+  }
+  .app-navbar:not(.navbar-login) .brand-btn,
+  .app-navbar:not(.navbar-login) .nav-links {
+    width: 100%;
+    justify-content: center;
+  }
+  .app-navbar:not(.navbar-login) .nav-user {
+    width: 100%;
+    justify-content: flex-end;
   }
 }

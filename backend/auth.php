@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/config/db.php';
+require_once __DIR__ . '/config/bootstrap.php';
 
 $pdo = getPdo();
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
@@ -10,9 +10,6 @@ $input = $method === 'GET' ? [] : getJsonInput();
 $action = strtolower(trim((string)($_GET['action'] ?? ($input['action'] ?? ''))));
 
 if ($method === 'GET') {
-    if ($action === 'logout') {
-        handleLogout();
-    }
     $user = requireAuth($pdo);
     sendJson(['user' => $user], 200);
 }
@@ -64,15 +61,13 @@ function handleRegister(PDO $pdo, array $input): void
     $user['id'] = (int)$user['id'];
 
     initSession();
+    session_regenerate_id(true);
     $_SESSION['user_id'] = $user['id'];
     $_SESSION['role'] = $user['role'];
-
-    $token = createAuthToken($user);
 
     sendJson([
         'message' => 'Registrasi berhasil.',
         'user' => $user,
-        'token' => $token,
     ], 201);
 }
 
@@ -97,15 +92,13 @@ function handleLogin(PDO $pdo, array $input): void
     $row['id'] = (int)$row['id'];
 
     initSession();
+    session_regenerate_id(true);
     $_SESSION['user_id'] = $row['id'];
     $_SESSION['role'] = $row['role'];
-
-    $token = createAuthToken($row);
 
     sendJson([
         'message' => 'Login berhasil.',
         'user' => $row,
-        'token' => $token,
     ], 200);
 }
 

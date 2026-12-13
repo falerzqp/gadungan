@@ -7,20 +7,12 @@ export default function Login({ onAuthSuccess, notice }) {
   const [name, setName] = useState('');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [selectedRole, setSelectedRole] = useState('buyer');
   const [showPassword, setShowPassword] = useState(false);
-  const [forgotInfo, setForgotInfo] = useState(false);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  const handleRoleRadioChange = (role) => {
-    setSelectedRole(role);
-    setError('');
-  };
-
   const fillDemoAccount = (demoRole) => {
     setMode('login');
-    setSelectedRole(demoRole);
     setError('');
     if (demoRole === 'admin') {
       setUsername('admin');
@@ -78,16 +70,17 @@ export default function Login({ onAuthSuccess, notice }) {
               </div>
             )}
             {error && (
-              <div className="alert alert-error" role="alert">
+              <div className="alert alert-danger" role="alert">
                 {error}
               </div>
             )}
 
             <form onSubmit={handleSubmit} className="login-form">
               {mode === 'register' && (
-                <div className="form-group">
+                <div className="mb-3">
                   <label htmlFor="auth-name">Nama Lengkap</label>
                   <input
+                    className="form-control"
                     id="auth-name"
                     type="text"
                     value={name}
@@ -98,9 +91,10 @@ export default function Login({ onAuthSuccess, notice }) {
                 </div>
               )}
 
-              <div className="form-group">
+              <div className="mb-3">
                 <label htmlFor="auth-username">Username</label>
                 <input
+                  className="form-control"
                   id="auth-username"
                   type="text"
                   value={username}
@@ -111,21 +105,11 @@ export default function Login({ onAuthSuccess, notice }) {
                 />
               </div>
 
-              <div className="form-group">
-                <div className="label-row">
-                  <label htmlFor="auth-password">Password</label>
-                  {mode === 'login' && (
-                    <button
-                      type="button"
-                      className="link-subtle"
-                      onClick={() => setForgotInfo((prev) => !prev)}
-                    >
-                      Lupa password?
-                    </button>
-                  )}
-                </div>
+              <div className="mb-3">
+                <label htmlFor="auth-password">Password</label>
                 <div className="password-input-wrap">
                   <input
+                    className="form-control"
                     id="auth-password"
                     type={showPassword ? 'text' : 'password'}
                     value={password}
@@ -141,43 +125,11 @@ export default function Login({ onAuthSuccess, notice }) {
                     {showPassword ? 'Sembunyikan' : 'Tampilkan'}
                   </button>
                 </div>
-                {forgotInfo && mode === 'login' && (
-                  <p className="field-hint">
-                    Untuk pengujian lokal, klik akun demo di bawah untuk mengisi username &amp; password otomatis.
-                  </p>
-                )}
               </div>
-
-              {mode === 'login' && (
-                <div className="role-radio-row">
-                  <span className="role-label">Peran:</span>
-                  <label className="radio-option">
-                    <input
-                      type="radio"
-                      name="role"
-                      value="buyer"
-                      checked={selectedRole === 'buyer'}
-                      onChange={() => handleRoleRadioChange('buyer')}
-                    />
-                    <span>Buyer</span>
-                  </label>
-                  <span className="role-divider">/</span>
-                  <label className="radio-option">
-                    <input
-                      type="radio"
-                      name="role"
-                      value="admin"
-                      checked={selectedRole === 'admin'}
-                      onChange={() => handleRoleRadioChange('admin')}
-                    />
-                    <span>Admin</span>
-                  </label>
-                </div>
-              )}
 
               <button
                 type="submit"
-                className="btn-login-submit"
+                className="btn btn-dark w-100"
                 disabled={submitting}
               >
                 {submitting

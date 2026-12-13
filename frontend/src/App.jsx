@@ -1,10 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  clearStoredAuth,
   fetchCart,
   fetchCurrentUser,
-  getStoredToken,
-  getStoredUser,
   logoutUser,
 } from './api';
 import Navbar from './components/Navbar';
@@ -23,7 +20,8 @@ const EMPTY_CART = {
 };
 
 export default function App() {
-  const [user, setUser] = useState(() => getStoredUser());
+  const [user, setUser] = useState(null);
+  const [checking, setChecking] = useState(true);
   const [cart, setCart] = useState(EMPTY_CART);
   const [locationState, setLocationState] = useState(() => ({
     pathname: window.location.pathname || '/',
@@ -64,17 +62,10 @@ export default function App() {
 
   // Revalidate stored session/token on initial mount
   useEffect(() => {
-    const token = getStoredToken();
-    if (!token) return;
     fetchCurrentUser()
-      .then((res) => {
-        if (res.user) setUser(res.user);
-      })
-      .catch(() => {
-        clearStoredAuth();
-        setUser(null);
-        setCart(EMPTY_CART);
-      });
+      .then((res) => setUser(res.user))
+      .catch(() => setUser(null))
+      .finally(() => setChecking(false));
   }, []);
 
   // Keep buyer cart count synced whenever user logs in/changes
@@ -137,7 +128,7 @@ export default function App() {
       />
 
       {toast && (
-        <div className={`toast toast-${toast.type}`} role="status">
+        <div className={`app-toast toast-${toast.type}`} role="status">
           <span>{toast.message}</span>
           <button type="button" className="toast-close" onClick={() => setToast(null)}>
             &times;
@@ -146,7 +137,9 @@ export default function App() {
       )}
 
       <main className="app-main">
-        {currentPath === '/login' ? (
+        {checking ? (
+          <p className="text-center py-5">Memuat...</p>
+        ) : currentPath === '/login' ? (
           <Login onAuthSuccess={handleAuthSuccess} notice={loginNotice} />
         ) : currentPath === '/cart' ? (
           <Cart

@@ -30,7 +30,7 @@ export default function ProductCard({
   }
 
   return (
-    <article className={`product-card ${isSold ? 'is-sold' : ''}`}>
+    <article className={`product-card h-100 ${isSold ? 'is-sold' : ''}`}>
       <div className="product-thumb-wrap">
         {imageSrc ? (
           <img

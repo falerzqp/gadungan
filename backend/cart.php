@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/config/db.php';
+require_once __DIR__ . '/config/bootstrap.php';
 
 $pdo = getPdo();
 $user = requireBuyer($pdo);
@@ -47,19 +47,13 @@ if ($method === 'POST') {
 if ($method === 'DELETE') {
     $input = getJsonInput();
     $cartItemId = (int)($_GET['id'] ?? ($input['id'] ?? 0));
-    $productId = (int)($_GET['product_id'] ?? ($input['product_id'] ?? 0));
 
-    if ($cartItemId <= 0 && $productId <= 0) {
-        sendError('ID item keranjang atau ID produk wajib disertakan.', 400);
+    if ($cartItemId <= 0) {
+        sendError('ID item keranjang wajib disertakan.', 400);
     }
 
-    if ($cartItemId > 0) {
-        $del = $pdo->prepare('DELETE FROM cart_items WHERE id = ? AND user_id = ?');
-        $del->execute([$cartItemId, $user['id']]);
-    } else {
-        $del = $pdo->prepare('DELETE FROM cart_items WHERE product_id = ? AND user_id = ?');
-        $del->execute([$productId, $user['id']]);
-    }
+    $del = $pdo->prepare('DELETE FROM cart_items WHERE id = ? AND user_id = ?');
+    $del->execute([$cartItemId, $user['id']]);
 
     if ($del->rowCount() === 0) {
         sendError('Item keranjang tidak ditemukan.', 404);
